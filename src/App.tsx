@@ -8,12 +8,21 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 type SectionId = 'home' | 'about' | 'services' | 'portfolio' | 'contact';
-type PortfolioCategory = 'webapps' | 'strategy' | 'moderation';
+type PortfolioCategory = 'featured' | 'webapps' | 'strategy' | 'moderation';
+
+const validCategories: PortfolioCategory[] = ['featured', 'webapps', 'strategy', 'moderation'];
+
+const getInitialCategory = (): PortfolioCategory => {
+  if (typeof window === 'undefined') return 'featured';
+  const params = new URLSearchParams(window.location.search);
+  const tab = params.get('tab') as PortfolioCategory | null;
+  return tab && validCategories.includes(tab) ? tab : 'featured';
+};
 
 const App: React.FC = () => {
   const cursorRef = useRef<HTMLDivElement | null>(null);
   const [activeSection, setActiveSection] = useState<SectionId>('home');
-  const [portfolioCategory, setPortfolioCategory] = useState<PortfolioCategory>('webapps');
+  const [portfolioCategory, setPortfolioCategory] = useState<PortfolioCategory>(getInitialCategory);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
@@ -69,7 +78,6 @@ const App: React.FC = () => {
       '.timeline-panel',
       '.services--box',
       '.portfolio-toolbar',
-      '.portfolio--cards--container',
       '.contact-copy > *',
       '.contact--links',
       '.contact--form',
@@ -98,12 +106,11 @@ const App: React.FC = () => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-visible');
-            } else {
-              entry.target.classList.remove('is-visible');
+              observer.unobserve(entry.target);
             }
           });
         },
-        { rootMargin: '-6% 0px -10% 0px', threshold: 0.12 }
+        { rootMargin: '0px 0px -32px 0px', threshold: 0.02 }
       );
 
       elements.forEach((element) => observer.observe(element));
@@ -114,7 +121,7 @@ const App: React.FC = () => {
       window.clearTimeout(timer);
       disconnectObserver?.();
     };
-  }, [portfolioCategory]);
+  }, []);
 
   useEffect(() => {
     const cursor = cursorRef.current;
@@ -159,24 +166,44 @@ const App: React.FC = () => {
 
       cursor.style.opacity = state.opacity.toFixed(3);
       cursor.style.transform = `translate3d(${(state.x - 5).toFixed(2)}px, ${(state.y - 5).toFixed(2)}px, 0) scale(${state.scale.toFixed(3)})`;
+
+      const settled =
+        Math.abs(state.targetX - state.x) < 0.08 &&
+        Math.abs(state.targetY - state.y) < 0.08 &&
+        Math.abs(state.targetOpacity - state.opacity) < 0.005 &&
+        Math.abs(state.targetScale - state.scale) < 0.005;
+
+      if (settled) {
+        animationFrame = 0;
+        return;
+      }
+
       animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const scheduleAnimate = () => {
+      if (!animationFrame) {
+        animationFrame = window.requestAnimationFrame(animate);
+      }
     };
 
     const moveCursor = (event: PointerEvent) => {
       state.targetX = event.clientX;
       state.targetY = event.clientY;
       state.targetOpacity = 1;
+      scheduleAnimate();
     };
 
     const hideCursor = () => {
       state.targetOpacity = 0;
+      scheduleAnimate();
     };
 
     const setCursorWeight = (event: PointerEvent) => {
       state.targetScale = event.target instanceof Element && event.target.closest(interactiveSelector) ? 2.4 : 1;
+      scheduleAnimate();
     };
 
-    animationFrame = window.requestAnimationFrame(animate);
     window.addEventListener('pointermove', moveCursor, { passive: true });
     window.addEventListener('pointerover', setCursorWeight);
     window.addEventListener('pointerout', setCursorWeight);
@@ -197,25 +224,42 @@ const App: React.FC = () => {
     document.getElementById(nextSection)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const navigateToPortfolio = (category: PortfolioCategory) => {
+  const updatePortfolioCategory = (category: PortfolioCategory) => {
     setPortfolioCategory(category);
+    const url = new URL(window.location.href);
+    if (category === 'featured') {
+      url.searchParams.delete('tab');
+    } else {
+      url.searchParams.set('tab', category);
+    }
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  const navigateToPortfolio = (category: PortfolioCategory) => {
+    updatePortfolioCategory(category);
     navigateToSection('portfolio');
   };
 
   return (
-    <main className="site-shell">
+    <div className="site-shell">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <div className="site-cursor-glow" ref={cursorRef} aria-hidden="true"></div>
       <Sidebar activeSection={activeSection} onNavigate={navigateToSection} />
-      <Hero onNavigate={navigateToSection} />
-      <About onNavigate={navigateToSection} />
-      <Services
-        onNavigate={navigateToSection}
-        onPortfolioNavigate={navigateToPortfolio}
-      />
-      <Portfolio key={portfolioCategory} initialCategory={portfolioCategory} />
-      <Contact />
+      <main id="main-content">
+        <Hero onNavigate={navigateToSection} />
+        <About onNavigate={navigateToSection} />
+        <Services
+          onNavigate={navigateToSection}
+          onPortfolioNavigate={navigateToPortfolio}
+        />
+        <Portfolio
+          activeCategory={portfolioCategory}
+          onCategoryChange={updatePortfolioCategory}
+        />
+        <Contact />
+      </main>
       <Footer onNavigate={navigateToSection} />
-    </main>
+    </div>
   );
 };
 

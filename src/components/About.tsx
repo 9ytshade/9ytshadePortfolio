@@ -19,9 +19,9 @@ const experience: TimelineItem[] = [
 ];
 
 const skillGroups = [
-  ['React.js', 'TypeScript', 'Frontend Architecture', 'Responsive UI'],
-  ['Web3 Apps', 'GenLayer', 'Intuition', 'Technical Research'],
-  ['Community Moderation', 'Content Strategy', 'Technical Writing', 'Training']
+  ['React.js', 'Next.js', 'TypeScript', 'Python', 'Responsive UI'],
+  ['GenLayer Intelligent Contracts', 'Web3 Apps', 'On-Chain Audits', 'Consensus & ZK Research'],
+  ['Technical Writing', 'Content Strategy', 'Community Moderation', 'Training']
 ];
 
 const About: React.FC<AboutProps> = ({ onNavigate }) => {
@@ -59,16 +59,16 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
 
           <aside className="profile-card" aria-label="Profile details">
             <div>
+              <span>Name</span>
+              <strong>Bright Ukpe (9ytshade)</strong>
+            </div>
+            <div>
               <span>X / Twitter</span>
               <a href="https://x.com/9ytshade" target="_blank" rel="noopener noreferrer">@9ytshade</a>
             </div>
             <div>
               <span>Email</span>
               <a href="mailto:flynnbright@gmail.com">flynnbright@gmail.com</a>
-            </div>
-            <div>
-              <span>Discipline</span>
-              <strong>Web3, frontend, content, community</strong>
             </div>
             <div>
               <span>Location</span>

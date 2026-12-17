@@ -59,13 +59,12 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, onNavigate }) => {
 
   return (
     <aside ref={navigationRef} className={`navigation ${isMobileOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
-      {!isMobileOpen && (
-        <div className="logo">
-          <a href="#home" onClick={(e) => handleNav(e, 'home')}>
-            <span>9yt</span>shade
-          </a>
-        </div>
-      )}
+      <div className="logo">
+        <a href="#home" aria-label="Bright Ukpe (9ytshade) — Back to top" onClick={(e) => handleNav(e, 'home')}>
+          <span className="logo-mark" aria-hidden="true">9s</span>
+          <span className="logo-full"><span>9yt</span>shade</span>
+        </a>
+      </div>
       <button
         className="hamburger"
         type="button"
@@ -73,9 +72,9 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, onNavigate }) => {
         aria-expanded={isMobileOpen}
         onClick={() => setIsMobileOpen(!isMobileOpen)}
       >
-        <i className={isMobileOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars"}></i>
+        <i className={isMobileOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars"} aria-hidden="true"></i>
       </button>
-      <nav className={`navigation--section ${isMobileOpen ? 'active' : ''}`}>
+      <nav className={`navigation--section ${isMobileOpen ? 'active' : ''}`} aria-label="Section navigation">
         <ul>
           {navItems.map((item) => (
             <li key={item.id}>
@@ -83,9 +82,11 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, onNavigate }) => {
                 href={`#${item.id}`}
                 className={activeSection === item.id ? 'active' : ''}
                 aria-current={activeSection === item.id ? 'page' : undefined}
+                aria-label={item.label}
+                title={item.label}
                 onClick={(e) => handleNav(e, item.id)}
               >
-                <i className={item.icon}></i>
+                <i className={item.icon} aria-hidden="true"></i>
                 <span>{item.label}</span>
               </a>
             </li>
@@ -93,17 +94,17 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, onNavigate }) => {
         </ul>
       </nav>
       <div className="socials">
-        <a href="https://x.com/9ytshade" title="Twitter" target="_blank" rel="noopener noreferrer">
-          <i className="fa-brands fa-x-twitter"></i>
+        <a href="https://x.com/9ytshade" aria-label="X (Twitter)" title="X (Twitter)" target="_blank" rel="noopener noreferrer">
+          <i className="fa-brands fa-x-twitter" aria-hidden="true"></i>
         </a>
-        <a href="https://github.com/9ytshade" title="GitHub" target="_blank" rel="noopener noreferrer">
-          <i className="fa-brands fa-github"></i>
+        <a href="https://github.com/9ytshade" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+          <i className="fa-brands fa-github" aria-hidden="true"></i>
         </a>
-        <a href="https://9ytshade.medium.com/" title="Medium" target="_blank" rel="noopener noreferrer">
-          <i className="fa-brands fa-medium"></i>
+        <a href="https://9ytshade.medium.com/" aria-label="Medium" title="Medium" target="_blank" rel="noopener noreferrer">
+          <i className="fa-brands fa-medium" aria-hidden="true"></i>
         </a>
-        <a href="https://www.linkedin.com/in/ukpeflynn/" title="LinkedIn" target="_blank" rel="noopener noreferrer">
-          <i className="fa-brands fa-linkedin-in"></i>
+        <a href="https://www.linkedin.com/in/ukpeflynn/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <i className="fa-brands fa-linkedin-in" aria-hidden="true"></i>
         </a>
       </div>
     </aside>

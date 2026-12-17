@@ -1,0 +1,46 @@
+# Bright Ukpe (9ytshade)
+
+> Web3 frontend engineer, GenLayer Intelligent Contracts builder, on-chain technical researcher, and community operator based in Uyo, Nigeria (working globally).
+
+- Website: https://9ytshade.vercel.app/
+- X (Twitter): https://x.com/9ytshade
+- GitHub: https://github.com/9ytshade
+- Medium: https://9ytshade.medium.com/
+- LinkedIn: https://www.linkedin.com/in/ukpeflynn/
+- Email: flynnbright@gmail.com
+
+## Core Capabilities
+
+- **Frontend & Web3 Engineering:** React.js, Next.js, TypeScript, Python, GenLayer Intelligent Contracts, responsive product architecture
+- **Technical Research & Protocol Audits:** Code-level blockchain research, RPC telemetry verification, BFT consensus analysis, zk-SNARK & homomorphic commitment audits, technical writing
+- **Community Operations:** Moderation, onboarding, ecosystem support, and technical training (Admin / Moderator at Nexura in the Intuition ecosystem, 2026–Present)
+
+## Shipped Web3 Applications (GenLayer Studionet)
+
+- [ChainSettle](https://chainsettle.vercel.app/) — Autonomous two-stage milestone escrow and AI small-claims dispute court on GenLayer Intelligent Contracts.
+  - Repo: https://github.com/9ytshade/chainsettle
+  - Article: https://medium.com/@9ytshade/chainsettle-how-i-built-an-autonomous-two-stage-ai-escrow-and-small-claims-court-on-genlayer-3b87ab1eeeed
+- [AgentSettle](https://agentsettle-olive.vercel.app/) — Autonomous SLA and dispute arbitration protocol for AI agents, complementing x402 payments and ERC-8004 identity with double-sided staking.
+  - Repo: https://github.com/9ytshade/agentsettle
+  - Article: https://medium.com/@9ytshade/agentsettle-autonomous-agentic-commerce-sla-dispute-arbitration-protocol-on-genlayer-08ffd0c4445b
+- [CritiqProof](https://critiqproof.vercel.app/) — Staked anti-Sybil consumer critique and purchase verification oracle protocol on GenLayer.
+  - Repo: https://github.com/9ytshade/critiqproof
+  - Article: https://medium.com/@9ytshade/critiqproof-how-we-built-a-staked-consumer-critique-purchase-verification-oracle-on-genlayer-7e8bfa36ba3b
+- [ProofPay](https://proofpay-gamma.vercel.app/) — Public work bounty escrow desk powered by GenLayer validator consensus and automated reward settlement.
+  - Repo: https://github.com/9ytshade/proofpay
+  - Article: https://9ytshade.medium.com/proofpay-how-we-built-an-intelligent-contract-powered-escrow-system-that-eliminates-freelance-f7f81bf54c17
+
+## Published Technical Research & Content
+
+- [Why Deterministic Finality Matters for Financial Settlement](https://x.com/9ytshade/status/2110065482254458970) — Deconstructing banking reorg risks, Axyl BFT consensus, Reth execution, and private mempools on Rayls (Chain ID 72957).
+- [Deconstructing the Cryptography of Rayls Enygma & Selective Disclosure](https://x.com/9ytshade/status/2109222556918075865) — Code-level audit of homomorphic Pedersen commitments, Gnark zk-SNARK circuits, active precompile `0x08`, and Brazilian banking compliance (LC 105/2001, BACEN Drex).
+- [Rayls: The 50% Burn Loop Investigation](https://app.binance.com/uni-qr/cart/373705578108451?r=GMMEMGNT&l=en-AF&uco=WXE4amQSLSQtZi6lKxBb6w&uc=app_square_share_link&us=copylink) — Binance Square audit of Proof of Usage, Axyl L1, and verifiable $RLS batch deflation on Ethereum.
+- [Intuition: The Future of Identity](https://x.com/9ytshade/status/1952789817986523146) — Technical narrative on Intuition and the $TRUST thesis for on-chain identity and reputation.
+- [Eliminating Centralized Risks with $UNIT](https://x.com/9ytshade/status/1966409598618767866) — Analysis of Bitcoin Layer 1 decentralized stablecoin architecture.
+- [Building Intelligent Contracts on GenLayer](https://x.com/9ytshade/status/2052375408067191135) — Developer walkthrough of Python-native Intelligent Contracts and GenLayer Studio.
+- [Bridging to Citrea Mainnet](https://x.com/9ytshade/status/2049492851134808564) — Practical onboarding guide for Citrea, JuiceSwap, and Zentra Finance.
+- [Native Liquidation Mechanisms on Bitcoin](https://x.com/9ytshade/status/1969010434054451473) — Technical explainer on Bitcoin-native DeFi liquidation mechanics and $UNIT solvency.
+
+## Community Operations
+
+- **Nexura (Intuition Ecosystem):** Admin / Moderator (2026–Present) — https://x.com/NexuraXYZ

@@ -28,7 +28,7 @@ const services: Service[] = [
   {
     icon: 'fa-brands fa-ethereum',
     title: 'Web3 Tooling',
-    proof: 'GenLayer, Intuition, trust and sentiment utilities',
+    proof: 'GenLayer Intelligent Contracts, escrow, arbitration, staked oracles',
     desc: 'I translate protocol ideas into working product surfaces that help users understand what the system can actually do.',
     action: 'See Web3 Work',
     category: 'webapps'
@@ -36,7 +36,7 @@ const services: Service[] = [
   {
     icon: 'fa-solid fa-pen-nib',
     title: 'Technical Content Strategy',
-    proof: 'Identity, stablecoins, Bitcoin L2s, intelligent contracts',
+    proof: 'Rayls BFT & ZK audits, Bitcoin L1/L2, identity, Intelligent Contracts',
     desc: 'I write and structure technical narratives that make complex ecosystems easier to evaluate, share, and remember.',
     action: 'Read Examples',
     category: 'strategy'
@@ -71,10 +71,10 @@ const Services: React.FC<ServicesProps> = ({ onNavigate, onPortfolioNavigate }) 
       <div className="container">
         <div className="section-kicker">Craft System</div>
         <div className="section-title">
-          <h2 className="intro">Three disciplines, one operating rhythm.</h2>
+          <h2 className="intro">Build, explain, and operate — end to end.</h2>
           <p>
-            Build the product, explain the technology, support the people using it. That combination is
-            the edge I bring to early Web3 teams and technical communities.
+            Six practical ways I help Web3 teams ship usable products, publish verifiable research,
+            and run communities people stay in.
           </p>
         </div>
 

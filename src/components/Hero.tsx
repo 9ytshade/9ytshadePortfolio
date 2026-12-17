@@ -13,37 +13,33 @@ const terminalSequences: TerminalSequence[] = [
   {
     command: 'initialize',
     output: [
-      'Loading portfolio...',
-      '✓ AI Solutions',
-      '✓ Full Stack Development',
-      '✓ Web3 Applications',
-      '✓ Community Growth',
+      'Loading Bright Ukpe (9ytshade)...',
+      '✓ GenLayer Intelligent Contracts',
+      '✓ React & Next.js Frontend Systems',
+      '✓ On-Chain Protocol Research',
+      '✓ Community Operations',
       'System Ready.'
     ]
   },
   {
     command: 'stack',
-    output: ['React.js', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Docker', 'Solidity']
+    output: ['React.js', 'Next.js', 'TypeScript', 'Python', 'GenLayer', 'Web3 & ZK Audits']
   },
   {
     command: 'whoami',
-    output: ['Software Engineer', 'AI Builder', 'Web3 Developer', 'Technical Content Creator', 'Community Strategist']
+    output: ['Bright Ukpe (9ytshade)', 'Web3 Frontend Engineer', 'AI Protocol Builder', 'Technical Researcher', 'Community Operator']
   },
   {
     command: 'current-focus',
-    output: ['→ AI Agents', '→ Intelligent Automation', '→ Web3 Products', '→ Scalable Backend Systems']
+    output: ['→ Autonomous Escrow & Arbitration', '→ AI Agent Commerce (x402 / ERC-8004)', '→ Code-Level Protocol Audits', '→ High-Trust Communities']
   },
   {
-    command: 'latest-project',
-    output: ['Nexura Community Platform', 'Status:', '✓ Live']
+    command: 'latest-builds',
+    output: ['ChainSettle · AgentSettle · CritiqProof · ProofPay', 'Network: GenLayer Studionet', 'Status: ✓ Live']
   },
   {
     command: 'achievements',
-    output: ['✓ Multiple Production Projects', '✓ AI Workflows Delivered', '✓ Web3 Products Built', '✓ Communities Managed']
-  },
-  {
-    command: 'status',
-    output: ['CPU          ██████████', 'Memory       ████████', 'Creativity   ██████████', 'Coffee       ███████']
+    output: ['✓ 4 Shipped GenLayer Web3 Apps', '✓ 8 Published Audits & Guides', '✓ 4 Architecture Writeups on Medium', '✓ Nexura Community Admin']
   }
 ];
 
@@ -121,14 +117,28 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     let animationFrame = 0;
 
     const animate = () => {
+      let moving = false;
       layers.forEach((layer) => {
         layer.currentX += (layer.targetX - layer.currentX) * 0.08;
         layer.currentY += (layer.targetY - layer.currentY) * 0.08;
         layer.element.style.setProperty('--px', `${layer.currentX.toFixed(2)}px`);
         layer.element.style.setProperty('--py', `${layer.currentY.toFixed(2)}px`);
+        if (Math.abs(layer.targetX - layer.currentX) >= 0.05 || Math.abs(layer.targetY - layer.currentY) >= 0.05) {
+          moving = true;
+        }
       });
 
-      animationFrame = window.requestAnimationFrame(animate);
+      if (moving) {
+        animationFrame = window.requestAnimationFrame(animate);
+      } else {
+        animationFrame = 0;
+      }
+    };
+
+    const scheduleAnimate = () => {
+      if (!animationFrame) {
+        animationFrame = window.requestAnimationFrame(animate);
+      }
     };
 
     const setParallaxTargets = (event: PointerEvent) => {
@@ -140,7 +150,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         layer.targetX = -normalizedX * layer.strength;
         layer.targetY = -normalizedY * layer.strength;
       });
-
+      scheduleAnimate();
     };
 
     const resetParallax = () => {
@@ -148,10 +158,10 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         layer.targetX = 0;
         layer.targetY = 0;
       });
+      scheduleAnimate();
     };
 
-    animationFrame = window.requestAnimationFrame(animate);
-    hero.addEventListener('pointermove', setParallaxTargets);
+    hero.addEventListener('pointermove', setParallaxTargets, { passive: true });
     hero.addEventListener('pointerleave', resetParallax);
 
     return () => {
@@ -167,18 +177,18 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       <div className="container">
         <div className="hero-layout padding-15">
           <div className="user-info">
-            <p className="eyebrow">Web3 frontend engineer / content strategist / community operator</p>
+            <p className="eyebrow">Bright Ukpe (9ytshade) / Web3 engineer · AI builder · researcher</p>
             <h1 className="signature">
-              I turn complex blockchain ideas into useful products, trusted communities, and clear technical stories.
+              I build AI-powered Web3 protocols, publish code-level research, and operate high-trust communities.
             </h1>
             <p className="details">
-              I am 9ytshade, a software engineer and technical creator building React interfaces, AI-powered
-              workflows, Web3 products, and community systems where clarity, trust, and execution all have to
-              show up at once.
+              I am Bright Ukpe (9ytshade), a software engineer and technical creator shipping React and Next.js
+              interfaces, GenLayer Intelligent Contract protocols, on-chain audits, and community systems built
+              for clarity and execution.
             </p>
             <div className="hero-actions">
               <a href="#portfolio" className="buttons primary" onClick={(e) => { e.preventDefault(); onNavigate('portfolio'); }}>
-                View Selected Work <i className="fa-solid fa-arrow-right"></i>
+                View Selected Work <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </a>
               <a href="#contact" className="buttons secondary" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }}>
                 Start a Project
@@ -186,16 +196,16 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </div>
             <dl className="hero-metrics" aria-label="Portfolio summary">
               <div>
-                <dt>5</dt>
-                <dd>shipped Web3 tools</dd>
+                <dt>4</dt>
+                <dd>shipped GenLayer Web3 apps</dd>
               </div>
               <div>
                 <dt>8</dt>
-                <dd>technical content pieces</dd>
+                <dd>technical audits &amp; research pieces</dd>
               </div>
               <div>
-                <dt>2026</dt>
-                <dd>Nexura community role</dd>
+                <dt>4</dt>
+                <dd>published build writeups</dd>
               </div>
             </dl>
           </div>
@@ -212,7 +222,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <div className="floating-accent accent-square accent-square-tiny" data-parallax-strength="44" aria-hidden="true">
               <span></span>
             </div>
-            <div className="hero-terminal" data-parallax-strength="5" aria-label="Animated developer terminal">
+            <div className="hero-terminal" data-parallax-strength="5" aria-hidden="true">
               <div className="terminal-float">
                 <div className="terminal-header">
                   <div className="terminal-dots" aria-hidden="true">
@@ -239,7 +249,14 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               </div>
             </div>
             <div className="portrait-frame" data-parallax-strength="6">
-              <img src="./assets/images/Hero--Img--1.png" alt="Portrait of 9ytshade" />
+              <img
+                src="./assets/images/Hero--Img--1.webp"
+                alt="Portrait of Bright Ukpe (9ytshade)"
+                width={500}
+                height={500}
+                fetchPriority="high"
+                decoding="async"
+              />
             </div>
             <div className="orbit-card orbit-card-top" data-parallax-strength="12">
               <span>Current Focus</span>

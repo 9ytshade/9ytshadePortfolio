@@ -86,7 +86,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           <div className="footer-bottom">
-            <span>&copy; 2026 9ytshade. All rights reserved.</span>
+            <span>&copy; 2026 Bright Ukpe (9ytshade). All rights reserved.</span>
           </div>
         </div>
       </div>

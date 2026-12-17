@@ -1,14 +1,10 @@
 @media (max-width: 1180px) {
     :root {
-        --sidebar: 240px;
+        --sidebar: 244px;
     }
 
     .container {
         width: min(100% - 48px, 1040px);
-    }
-
-    .navigation {
-        padding-inline: 20px;
     }
 
     .section-title,
@@ -20,6 +16,10 @@
 
     .portfolio-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio--cards.is-featured-span {
+        grid-column: span 2;
     }
 
     .hero-layout {
@@ -65,7 +65,10 @@
         padding: 0 0 32px;
     }
 
-    .navigation {
+    .navigation,
+    .navigation:hover,
+    .navigation:focus-within,
+    .navigation.is-open {
         inset: 0 0 auto 0;
         width: 100%;
         min-height: 78px;
@@ -75,20 +78,34 @@
         padding: 14px 18px;
         border-right: 0;
         border-bottom: 1px solid var(--line);
+        overflow: visible;
+        box-shadow: none;
         transform: none;
         transition: none;
     }
 
-    .navigation::after {
-        display: none;
+    .logo {
+        width: auto;
+        justify-content: flex-start;
     }
 
-    .navigation .logo,
-    .navigation--section li,
-    .socials a {
+    .logo a {
+        width: auto;
+        height: auto;
+        padding: 10px 14px;
+    }
+
+    .logo-mark {
+        display: none !important;
+    }
+
+    .logo-full {
+        display: inline-flex !important;
+    }
+
+    .navigation--section a span {
         opacity: 1;
         transform: none;
-        transition-delay: 0ms;
     }
 
     .hamburger {
@@ -128,8 +145,13 @@
         justify-items: center;
         gap: 8px;
         min-height: 72px;
+        padding: 10px 8px;
         text-align: center;
         font-size: 0.78rem;
+    }
+
+    .navigation--section a span {
+        padding-right: 0;
     }
 
     .navigation--section a:hover,
@@ -293,8 +315,8 @@
     }
 
     .hamburger {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
 
     .logo a {
@@ -303,7 +325,7 @@
         padding: 10px 12px;
     }
 
-    .logo span {
+    .logo-full span {
         font-size: 1.55rem;
     }
 
@@ -320,7 +342,9 @@
     .navigation--section a {
         grid-template-columns: 26px 1fr;
         justify-items: start;
+        gap: 12px;
         min-height: 52px;
+        padding: 0 14px;
         text-align: left;
     }
 
@@ -412,8 +436,22 @@
 
     .service-lattice,
     .portfolio-grid,
-    .form-row {
+    .portfolio-grid-two,
+    .portfolio--cards.is-horizontal-card {
         grid-template-columns: 1fr;
+    }
+
+    .portfolio--cards.is-featured-span {
+        grid-column: span 1;
+    }
+
+    .portfolio--cards.is-featured-span .portfolio--cards--img,
+    .portfolio--cards.is-horizontal-card .portfolio--cards--img {
+        aspect-ratio: 1.45;
+        min-height: auto;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
     }
 
     .services--box {
@@ -438,6 +476,12 @@
 
     .project-modal {
         grid-template-columns: 1fr;
+        padding: 0 20px 20px;
+    }
+
+    .modal-sticky-bar {
+        margin: 0 -20px;
+        padding: 14px 20px;
     }
 
     .footer-panel {
@@ -540,7 +584,7 @@
         letter-spacing: 0.1em;
     }
 
-    .logo span {
+    .logo-full span {
         font-size: 1.32rem;
     }
 
